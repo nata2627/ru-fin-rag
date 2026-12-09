@@ -1,6 +1,6 @@
 {
   "measured_at": "2026-12-09",
-  "machine": "x86_64 Linux 7.0.0-1020-azure",
+  "machine": "x86_64 Linux 7.0.0-1024-azure",
   "journal": {
     "dir": "/home/runner/work/ru-fin-rag/ru-fin-rag/data/events",
     "events": 9,
