@@ -1,11 +1,11 @@
 {
-  "drains": 47,
+  "drains": 48,
   "last_drain": {
-    "at": "2026-12-10T16:56:17Z",
+    "at": "2026-12-11T18:16:01Z",
     "url": "https://ru-fin-rag.onrender.com",
     "status": "ok",
     "service_version": "0.1.0",
-    "service_uptime_seconds": 1.8,
+    "service_uptime_seconds": 1.1,
     "written_by_process": 0,
     "restart_window": true,
     "offered_lines": 0,
@@ -25,6 +25,6 @@
     "feedback_events": 0
   },
   "failed_drains_in_a_row": 0,
-  "drains_with_restart_window": 45,
+  "drains_with_restart_window": 46,
   "note": "выгрузка журнала запросов с хостинга в репозиторий, числа отсюда в публичные тексты не берутся: файл меняется каждым прогоном"
 }
