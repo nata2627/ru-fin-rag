@@ -1,8 +1,14 @@
 {
   "measured_at": "2026-12-18",
-  "chunks": 62606,
-  "acts": 1555,
-  "version": "chunks62606-acts1555",
-  "file_mib": 22.7,
-  "file_bytes": 23812608
+  "chunks": 62759,
+  "acts": 1565,
+  "version": "chunks62759-acts1565",
+  "file_mib": 22.8,
+  "file_bytes": 23872509,
+  "replaced": {
+    "measured_at": "2026-12-18",
+    "chunks": 62606,
+    "acts": 1555,
+    "version": "chunks62606-acts1555"
+  }
 }

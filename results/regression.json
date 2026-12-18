@@ -2,16 +2,16 @@
   "measured_at": "2026-12-18",
   "machine": "x86_64 Linux 7.0.0-1024-azure",
   "config": "bm25",
-  "corpus_version": "chunks62606-acts1555",
-  "chunks": 62606,
+  "corpus_version": "chunks62759-acts1565",
+  "chunks": 62759,
   "queries_scored": 991,
   "queries_total": 1182,
-  "seconds": 8.5,
+  "seconds": 6.5,
   "metrics": {
-    "Recall@1": 0.368,
-    "Recall@5": 0.6491,
+    "Recall@1": 0.3681,
+    "Recall@5": 0.6492,
     "Recall@10": 0.7203,
-    "MRR@10": 0.552,
+    "MRR@10": 0.5524,
     "NDCG@10": 0.5712
   },
   "baseline": {
@@ -20,7 +20,7 @@
     "NDCG@10": 0.5712,
     "drop": 0.0,
     "tolerance": 0.02,
-    "corpus_matches": true
+    "corpus_matches": false
   },
   "passed": true,
   "alert": {
