@@ -151,3 +151,37 @@ def test_uptime_count_adds_every_check_and_only_answered_ones_as_ok():
     state = uptime.record(state, {"at": "2026-11-15T02:17:00Z", "ok": True})
     assert (state["checks_total"], state["checks_ok"], state["silent_in_a_row"]) == (3, 1, 0)
     assert state["since"] == "2026-11-14T02:17:00Z"
+
+
+def test_fetch_runs_pages_past_window_cap_and_deduplicates():
+    all_runs = [
+        run("2026-10-22T18:33:43Z", "success"),
+        run("2026-10-23T07:34:08Z", "failure"),
+        run("2026-10-24T02:17:00Z", "success"),
+        run("2026-10-25T02:17:00Z", "success"),
+        run("2026-10-26T02:17:00Z", "success"),
+    ]
+    calls: list[str | None] = []
+
+    def fake_window(_workflow: str, before: str | None) -> list[dict]:
+        calls.append(before)
+        pool = [r for r in all_runs if before is None or r["createdAt"] <= before]
+        return list(reversed(pool))[:3]
+
+    fetched = acceptance.fetch_runs("nightly.yml", fetch_window=fake_window, window_cap=3)
+    assert calls == [None, "2026-10-24T02:17:00Z", "2026-10-22T18:33:43Z"]
+    assert {r["databaseId"] for r in fetched} == {r["databaseId"] for r in all_runs}
+
+
+def test_fetch_runs_stops_when_window_adds_no_new_runs():
+    stuck = [run("2026-10-22T18:33:43Z", "success"), run("2026-10-23T18:33:43Z", "success")]
+    calls = 0
+
+    def fake_window(_workflow: str, _before: str | None) -> list[dict]:
+        nonlocal calls
+        calls += 1
+        return stuck
+
+    fetched = acceptance.fetch_runs("nightly.yml", fetch_window=fake_window, window_cap=2)
+    assert calls == 2
+    assert len(fetched) == 2

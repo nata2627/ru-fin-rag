@@ -85,23 +85,7 @@ def window(runs: list[dict]) -> dict:
 
 
 def build() -> dict:
-    raw = subprocess.run(
-        [
-            "gh",
-            "run",
-            "list",
-            "--workflow",
-            "nightly.yml",
-            "--limit",
-            "100",
-            "--json",
-            "databaseId,event,conclusion,createdAt,url",
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    report = window(json.loads(raw))
+    report = window(record_acceptance.fetch_runs("nightly.yml"))
     start = report["window_start"]
     if record_acceptance.elapsed_days(start) < DAYS:
         raise SystemExit(f"цепочка идет с {start} и до {DAYS} дней еще не дожила")

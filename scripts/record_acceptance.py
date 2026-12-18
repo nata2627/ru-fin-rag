@@ -25,9 +25,14 @@ import itertools
 import json
 import subprocess
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+_RUN_JQ = (
+    ".workflow_runs[] | "
+    "{databaseId: .id, event, conclusion, createdAt: .created_at, url: .html_url}"
+)
 RULE = (
     "четырнадцать календарных дней подряд: плановый прогон проходит без участия человека, "
     "коммиты в истории делает только бот, постоянных расходов нет"
@@ -65,29 +70,51 @@ def streak_of(scheduled: list[dict]) -> list[dict]:
     return list(tail)[::-1]
 
 
+def _gh_runs_window(workflow: str, before: str | None) -> list[dict]:
+    query = "per_page=100" + (f"&created=%3C%3D{before}" if before else "")
+    out = subprocess.run(
+        [
+            "gh",
+            "api",
+            "--paginate",
+            f"/repos/{{owner}}/{{repo}}/actions/workflows/{workflow}/runs?{query}",
+            "--jq",
+            _RUN_JQ,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    return [json.loads(line) for line in out.splitlines() if line.strip()]
+
+
+def fetch_runs(
+    workflow: str,
+    fetch_window: Callable[[str, str | None], list[dict]] = _gh_runs_window,
+    window_cap: int = 1000,
+) -> list[dict]:
+    # GitHub caps a single paginated workflow runs query at 1000 items; shift
+    # the upper timestamp bound so older runs never drop off the start.
+    seen: dict[int, dict] = {}
+    before: str | None = None
+    while True:
+        page = fetch_window(workflow, before)
+        before_count = len(seen)
+        for run in page:
+            seen[run["databaseId"]] = run
+        if len(page) < window_cap or len(seen) == before_count:
+            break
+        before = min(r["createdAt"] for r in page)
+    return list(seen.values())
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workflow", default="nightly.yml")
     parser.add_argument("--out", type=Path, default=ROOT / "results/acceptance.json")
     args = parser.parse_args()
 
-    raw = subprocess.run(
-        [
-            "gh",
-            "run",
-            "list",
-            "--workflow",
-            args.workflow,
-            "--limit",
-            "100",
-            "--json",
-            "databaseId,event,conclusion,createdAt,url",
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    scheduled = decided_scheduled(json.loads(raw))
+    scheduled = decided_scheduled(fetch_runs(args.workflow))
     green = [r for r in scheduled if r["conclusion"] == "success"]
     if not green:
         raise SystemExit("планового зеленого прогона еще не было, фиксировать нечего")
