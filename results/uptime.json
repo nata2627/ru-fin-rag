@@ -1,14 +1,14 @@
 {
   "since": "2026-11-14T19:13:39Z",
-  "checks_total": 57,
-  "checks_ok": 55,
-  "silent_in_a_row": 1,
+  "checks_total": 58,
+  "checks_ok": 56,
+  "silent_in_a_row": 0,
   "last": {
-    "at": "2026-12-18T18:58:34Z",
+    "at": "2026-12-19T07:59:24Z",
     "url": "https://ru-fin-rag.onrender.com",
-    "ok": false,
-    "attempts": 2,
-    "seconds_to_answer": 0.4,
-    "note": "HTTPError: HTTP Error 503: Service Unavailable"
+    "ok": true,
+    "attempts": 1,
+    "seconds_to_answer": 37.4,
+    "note": "status ok"
   }
 }
