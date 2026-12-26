@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T08:41:31",
+  "checked_at": "2026-12-26T18:53:32",
   "status": "ok",
   "index_acts": 6103,
   "wanted_acts": 1669,
@@ -10,5 +10,5 @@
   "new_chunks": 0,
   "issues_downloaded": 0,
   "dropped": {},
-  "seconds": 41.9
+  "seconds": 27.5
 }

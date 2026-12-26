@@ -1,14 +1,14 @@
 {
   "since": "2026-11-14T19:13:39Z",
-  "checks_total": 72,
+  "checks_total": 73,
   "checks_ok": 69,
-  "silent_in_a_row": 0,
+  "silent_in_a_row": 1,
   "last": {
-    "at": "2026-12-26T08:43:24Z",
+    "at": "2026-12-26T18:54:41Z",
     "url": "https://ru-fin-rag.onrender.com",
-    "ok": true,
-    "attempts": 1,
-    "seconds_to_answer": 37.4,
-    "note": "status ok"
+    "ok": false,
+    "attempts": 2,
+    "seconds_to_answer": 0.2,
+    "note": "HTTPError: HTTP Error 429: Too Many Requests"
   }
 }
