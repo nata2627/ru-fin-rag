@@ -1,10 +1,19 @@
 {
-  "drains": 74,
+  "drains": 75,
   "last_drain": {
-    "at": "2026-12-26T18:54:41Z",
+    "at": "2026-12-27T08:53:53Z",
     "url": "https://ru-fin-rag.onrender.com",
-    "status": "http error",
-    "error": "https://ru-fin-rag.onrender.com ответил 429"
+    "status": "ok",
+    "service_version": "0.1.0",
+    "service_uptime_seconds": 4.8,
+    "written_by_process": 0,
+    "restart_window": true,
+    "offered_lines": 0,
+    "files": 0,
+    "truncated": false,
+    "added": 0,
+    "duplicates": 0,
+    "files_touched": []
   },
   "repo": {
     "files": [
@@ -15,7 +24,7 @@
     "query_events": 9,
     "feedback_events": 0
   },
-  "failed_drains_in_a_row": 1,
-  "drains_with_restart_window": 69,
+  "failed_drains_in_a_row": 0,
+  "drains_with_restart_window": 70,
   "note": "выгрузка журнала запросов с хостинга в репозиторий, числа отсюда в публичные тексты не берутся: файл меняется каждым прогоном"
 }
