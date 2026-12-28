@@ -2,8 +2,8 @@
   "measured_at": "2026-12-28",
   "chunks": 62759,
   "vocab": 49731,
-  "read_seconds": 6.0,
-  "build_seconds": 13.9,
+  "read_seconds": 4.9,
+  "build_seconds": 11.0,
   "memory_mb": 43.4,
   "index_file_mb": 11.5,
   "texts_file_mb": 22.7
