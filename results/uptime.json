@@ -1,14 +1,14 @@
 {
   "since": "2026-11-14T19:13:39Z",
-  "checks_total": 77,
-  "checks_ok": 73,
+  "checks_total": 78,
+  "checks_ok": 74,
   "silent_in_a_row": 0,
   "last": {
-    "at": "2026-12-28T23:52:00Z",
+    "at": "2026-12-29T09:42:20Z",
     "url": "https://ru-fin-rag.onrender.com",
     "ok": true,
     "attempts": 1,
-    "seconds_to_answer": 32.4,
+    "seconds_to_answer": 52.4,
     "note": "status ok"
   }
 }
