@@ -1,18 +1,14 @@
 {
-  "checked_at": "2026-12-30T20:48:22",
+  "checked_at": "2026-12-31T09:29:14",
   "status": "ok",
   "index_acts": 6135,
   "wanted_acts": 1682,
   "known_acts": 1565,
-  "skipped_before": 99,
-  "new_acts_in_index": 13,
+  "skipped_before": 112,
+  "new_acts_in_index": 0,
   "new_acts_added": 0,
   "new_chunks": 0,
   "issues_downloaded": 0,
-  "dropped": {
-    "выпуск не найден на cbr.ru": 13
-  },
-  "skipped_total": 112,
-  "acts": [],
-  "seconds": 94.7
+  "dropped": {},
+  "seconds": 30.0
 }
