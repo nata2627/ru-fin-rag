@@ -1,11 +1,11 @@
 {
-  "last_success": "2027-01-01T09:50:42Z",
-  "runs": 130,
+  "last_success": "2027-01-01T21:22:51Z",
+  "runs": 131,
   "corpus_version": "chunks62759-acts1565",
   "new_acts_last_run": 0,
   "watched_metric": 0.5712,
   "note": "отметка живости регламента: прогон дошел до конца. Дошел ли он до cbr.ru, сказано в source_status",
   "source_status": "ok",
-  "last_source_contact": "2027-01-01T09:50:42Z",
+  "last_source_contact": "2027-01-01T21:22:51Z",
   "source_unavailable_runs": 0
 }
